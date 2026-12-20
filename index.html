@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recanto Lanches — Lanchonete Recanto · Avaré/SP</title>
+<meta name="description" content="Lanchonete Recanto, desde 2000, em Avaré: lanches, pizzas, porções e delivery. Cardápio, pedidos e gestão completa.">
+<meta name="theme-color" content="#140a04">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#140a04;color:#fff7ea;padding-bottom:92px}
+svg{stroke:#ffb02e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.banner{background:linear-gradient(90deg,#7a2b00,#b34700,#7a2b00);color:#ffe9c4;text-align:center;padding:10px 14px;font-size:13px;font-weight:700;position:sticky;top:0;z-index:30}
+.banner small{display:block;font-weight:500;font-size:12px}
+main{max-width:720px;margin:0 auto;padding:16px}
+.hero{background:radial-gradient(600px 300px at 50% -50px,rgba(255,140,0,.45),transparent),linear-gradient(160deg,#2b1404,#1a0d03);border:1px solid #ff8c0033;border-radius:24px;padding:26px 20px;text-align:center;box-shadow:0 0 40px rgba(255,140,0,.18)}
+.hero .desde{color:#ffd166;letter-spacing:3px;font-weight:800;font-size:13px}
+.hero h1{margin:6px 0 2px;font-size:40px;line-height:1.05;text-shadow:0 0 24px rgba(255,140,0,.55)}
+.hero h1 span{color:#ffb02e}
+.hero p{color:#ffe3b3;margin:8px 0}
+.selos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.selo{border:1px solid #ffb02e66;color:#ffd166;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.card{background:#211106;border:1px solid #ff8c0026;border-radius:18px;padding:16px;margin:14px 0}
+.card h2,.card h3{margin:0 0 10px;color:#ffd166}
+.sub{color:#e8cfa8;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ff8c00,#e65100);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 0 18px rgba(255,140,0,.35)}
+.btn.ouro{background:linear-gradient(135deg,#ffd166,#ff8c00);color:#2b1404}
+.btn.verde{background:linear-gradient(135deg,#00c853,#009624)}
+.btn.ghost{background:#2b1404;border:1px solid #ffb02e66;color:#ffd166;box-shadow:none}
+.btn.peq{padding:8px 12px;font-size:14px;border-radius:10px}
+.bloco{width:100%;justify-content:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#2b1404;border:1px solid #ffb02e33;border-radius:16px;padding:14px;text-align:center}
+.stat b{font-size:24px;color:#ffd166;display:block}
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff14}
+.item:last-child{border-bottom:0}
+.preco{color:#7CFC9B;font-weight:800;white-space:nowrap}
+.ex{color:#ffb02e;font-size:11px;font-weight:800;text-transform:uppercase}
+input,select,textarea{width:100%;background:#140a04;border:1px solid #ffb02e44;color:#fff7ea;border-radius:12px;padding:12px;font-size:16px;margin:5px 0 12px}
+label{font-size:13px;color:#ffd166;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;background:#1d0f04f2;backdrop-filter:blur(8px);border-top:1px solid #ffb02e33;display:flex;z-index:40}
+nav button{flex:1;background:none;border:0;color:#e8cfa8;padding:10px 2px 12px;font-size:12px;font-weight:700;cursor:pointer}
+nav button svg{display:block;margin:0 auto 3px}
+nav button.ativo{color:#ffb02e}nav button.ativo svg{stroke:#ffb02e}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;background:#3a1c05;color:#ffd166}
+.pill.ok{background:#063d1a;color:#7CFC9B}.pill.alerta{background:#4d2c00;color:#ffd166}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;background:#2b1404;border:1px solid #ffb02e;color:#ffe9c4;padding:12px 18px;border-radius:14px;display:none;z-index:60;max-width:90%;text-align:center}
+.cat{color:#ffb02e;font-size:20px;margin:22px 0 4px}
+.qtd{display:inline-flex;align-items:center;gap:10px;font-weight:800}
+.qtd button{width:34px;height:34px;border-radius:50%;border:1px solid #ffb02e;background:#2b1404;color:#ffd166;font-size:18px;cursor:pointer}
+</style></head><body>
+<div class="banner">⚠ Amostra para aprovação<small>Pode mexer em tudo e testar. Nesta amostra os dados não ficam salvos e o pedido é só demonstração. A liberação completa é feita após o fechamento com o Vanderlei.</small></div>
+<main id="app"></main>
+<div id="toast"></div>
+<nav id="nav"></nav>
+<script>
+const ICO={
+inicio:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+burger:'<path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 18a8 4 0 0 0 16 0z"/>',
+carrinho:'<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.5 12h10L20 8H7"/>',
+gestao:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+baixar:'<path d="M12 3v12m0 0l-5-5m5 5l5-5"/><path d="M4 21h16"/>',
+relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+zap:'<path d="M21 12a9 9 0 1 1-16.6 4.2L3 21l4.9-1.3A9 9 0 0 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.4-1-1 .8a6.6 6.6 0 0 1-2.1-2.1l.8-1-1-2.4z"/>',
+insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/>',
+check:'<path d="M4 12.5l5 5L20 6.5"/>',
+moto:'<circle cx="6" cy="17" r="3.4"/><circle cx="18" cy="17" r="3.4"/><path d="M6 17l3-6h4l2 4h3M13 7h3l2 6"/>',
+pizza:'<path d="M4 5c5-2 11-2 16 0L12 21z"/><circle cx="10" cy="9" r="1.6"/><circle cx="14" cy="13" r="1.6"/>',
+bebida:'<path d="M6 3h12l-1.5 18h-9z"/><path d="M6.5 9h11M13 3l2-2"/>',
+fogo:'<path d="M12 3c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5 2 1 4 3.4 4 6.5A7 7 0 0 1 5 15C5 9 11 7 12 3z"/>',
+dinheiro:'<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.6"/>',
+caixa:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+cliente:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/>',
+relatorio:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 14v3M13 11v6M17 8v9"/>',
+ajuste:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/>',
+lixo:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+lapis:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/>',
+mais:'<path d="M12 5v14M5 12h14"/>'};
+function ico(n,s){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICO[n]||ICO.check)+'</svg>'}
+const hoje=()=>new Date().toISOString().slice(0,10);
+function estadoPadrao(){return{
+ config:{nome:"Lanchonete Recanto",dono:"Márcio",desde:"2000",whats:"5514997071151",fone:"(14) 3733-1473",
+  endereco:"Rua Dr. Félix Fagundes, 1009 — Vila Timoteo, Avaré/SP",horario:"Segunda a sábado, das 17h30 à meia-noite · Domingo fechado",
+  insta:"@lanchonete_recanto_avare",pix:"",taxaEntrega:0},
+ cardapio:[
+  {id:1,cat:"Lanches com hambúrguer gourmet",nome:"X-Burguer",desc:"Item do cardápio publicado — descrição a confirmar com o Márcio.",preco:25,precoExemplo:true,ativo:true},
+  {id:2,cat:"Lanches com filé",nome:"Filé Simples",desc:"Item do cardápio publicado — descrição a confirmar.",preco:32,precoExemplo:true,ativo:true},
+  {id:3,cat:"Lanches especiais",nome:"Big",desc:"Especial da casa — descrição a confirmar.",preco:38,precoExemplo:true,ativo:true},
+  {id:4,cat:"Lanches com filé de frango",nome:"Filé de Frango",desc:"Item do cardápio publicado — descrição a confirmar.",preco:28,precoExemplo:true,ativo:true},
+  {id:5,cat:"Lanches tradicionais",nome:"Misto Quente",desc:"Tradicional — descrição a confirmar.",preco:15,precoExemplo:true,ativo:true},
+  {id:6,cat:"Pizzas",nome:"Pizza Brotinho",desc:"A partir de R$ 28,00 no cardápio publicado.",preco:28,precoExemplo:false,ativo:true},
+  {id:7,cat:"Porções",nome:"Batata Frita",desc:"Porção — tamanho a confirmar.",preco:25,precoExemplo:true,ativo:true},
+  {id:8,cat:"Porções",nome:"Peito Acebolado",desc:"Porção — descrição a confirmar.",preco:35,precoExemplo:true,ativo:true},
+  {id:9,cat:"Bebidas",nome:"Refrigerante Lata",desc:"Sabores a confirmar.",preco:6,precoExemplo:true,ativo:true},
+  {id:10,cat:"Açaí e sucos",nome:"Açaí / Suco",desc:"A casa aparece em listagem de açaí e sucos — sabores a confirmar.",preco:18,precoExemplo:true,ativo:true}],
+ pedidos:[
+  {id:101,exemplo:true,cliente:"Cliente exemplo",whats:"",endereco:"Endereço exemplo — Jardim Tropical",tipo:"Entrega",pagamento:"Pix",itens:"1× X-Burguer",total:25,status:"novo",data:hoje()},
+  {id:102,exemplo:true,cliente:"Cliente exemplo 2",whats:"",endereco:"Retirada no balcão",tipo:"Retirada",pagamento:"Cartão",itens:"1× Pizza Brotinho",total:28,status:"preparando",data:hoje()}],
+ clientes:[{id:1,exemplo:true,nome:"Cliente exemplo",whats:"",endereco:"Endereço exemplo",pedidos:1,total:25}],
+ estoque:[{id:1,exemplo:true,item:"Pão de hambúrguer (exemplo)",qtd:40,min:20,un:"un"},
+          {id:2,exemplo:true,item:"Hambúrguer (exemplo)",qtd:12,min:20,un:"un"},
+          {id:3,exemplo:true,item:"Refrigerante lata (exemplo)",qtd:48,min:24,un:"un"}],
+ financeiro:[{id:1,exemplo:true,tipo:"entrada",cat:"Pedidos (exemplo)",valor:53,data:hoje()},
+             {id:2,exemplo:true,tipo:"saida",cat:"Insumos (exemplo)",valor:30,data:hoje()}]
+}}
+let S=estadoPadrao();let tela="inicio",gestao="painel",carrinho={};
+function salvar(){/* amostra travada: dados não persistem */}
+const brl=v=>"R$ "+Number(v||0).toFixed(2).replace(".",",");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)}
+let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+function instalar(){if(deferred){deferred.prompt()}else toast("Toque nos três pontinhos do navegador e escolha “Instalar amostra” ou “Adicionar à tela inicial”.")}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+function ir(t){tela=t;render();window.scrollTo(0,0)}
+function irGestao(g){gestao=g;render()}
+function totalCarrinho(){return Object.entries(carrinho).reduce((a,[id,q])=>{const i=S.cardapio.find(x=>x.id==id);return a+(i?i.preco*q:0)},0)}
+function qtdCarrinho(){return Object.values(carrinho).reduce((a,b)=>a+b,0)}
+function addCart(id,d){carrinho[id]=Math.max(0,(carrinho[id]||0)+d);if(!carrinho[id])delete carrinho[id];render()}
+function nav(){
+ const tabs=[["inicio","Início","inicio"],["cardapio","Cardápio","burger"],["pedido","Pedido"+(qtdCarrinho()?" ("+qtdCarrinho()+")":""),"carrinho"],["gestao","Gestão","gestao"]];
+ document.getElementById("nav").innerHTML=tabs.map(t=>'<button class="'+(tela===t[0]?"ativo":"")+'" onclick="ir(\''+t[0]+'\')">'+ico(t[2],24)+t[1]+'</button>').join("");
+}
+function botaoInstalar(){return '<button class="btn ouro bloco" onclick="instalar()">'+ico("baixar")+' Instalar amostra</button><p class="sub">Amostra para aprovação: instala pra testar, mas os dados não ficam salvos. A versão completa, liberada, é só depois do fechamento.</p>'}
+function telaInicio(){const c=S.config;return `
+ <section class="hero"><div style="font-size:64px">${ico("burger",72)}</div>
+ <div class="desde">DESDE ${c.desde}</div><h1>LANCHONETE <span>RECANTO</span></h1>
+ <p>Lanches, pizzas, porções, açaí e sucos — com delivery em Avaré.</p>
+ <div class="selos"><span class="selo">${ico("fogo",15)} Desde ${c.desde}</span><span class="selo">${ico("moto",15)} Delivery</span><span class="selo">${ico("pizza",15)} Pizzas e porções</span></div>
+ ${botaoInstalar()}
+ <div class="acoes" style="justify-content:center"><button class="btn" onclick="ir('cardapio')">${ico("burger")} Ver cardápio e pedir</button></div></section>
+ <section class="card"><h2>${ico("relogio")} Horário</h2><p>${esc(c.horario)}</p>
+ <h2>${ico("pin")} Onde estamos</h2><p>${esc(c.endereco)}</p>
+ <p>${ico("zap")} WhatsApp: (14) 99707-1151<br>${ico("insta")} Instagram: ${esc(c.insta)}<br>Telefone: ${esc(c.fone)}</p>
+ <p class="sub">Dados conferidos em fontes públicas da lanchonete. Cardápio com preços marcados “exemplo” serão ajustados com os valores reais do Márcio na versão liberada.</p></section>
+ <section class="card"><h2>${ico("gestao")} Área do Márcio</h2><p>Pedidos, cardápio, clientes, estoque, financeiro e relatórios — tudo num lugar só.</p>
+ <button class="btn ghost bloco" onclick="ir('gestao')">${ico("gestao")} Abrir gestão</button></section>`}
+function telaCardapio(){
+ const cats=[...new Set(S.cardapio.filter(i=>i.ativo).map(i=>i.cat))];
+ return `<h1 style="color:#ffd166">${ico("burger",28)} Cardápio</h1><p class="sub">Toque em + para montar o pedido. Preços com selo “exemplo” são só demonstração.</p>`+
+ cats.map(cat=>`<h2 class="cat">${esc(cat)}</h2><section class="card">`+
+  S.cardapio.filter(i=>i.cat===cat&&i.ativo).map(i=>`<div class="item"><div><b>${esc(i.nome)}</b> ${i.precoExemplo?'<span class="ex">preço exemplo</span>':''}<br><span class="sub">${esc(i.desc)}</span></div>
+  <div style="text-align:right"><span class="preco">${brl(i.preco)}</span><br><span class="qtd"><button onclick="addCart(${i.id},-1)">−</button>${carrinho[i.id]||0}<button onclick="addCart(${i.id},1)">+</button></span></div></div>`).join("")+
+ `</section>`).join("")+
+ (qtdCarrinho()?`<button class="btn bloco" onclick="ir('pedido')">${ico("carrinho")} Fechar pedido · ${brl(totalCarrinho())}</button>`:"")}
+function telaPedido(){
+ const itens=Object.entries(carrinho).map(([id,q])=>{const i=S.cardapio.find(x=>x.id==id);return i?{i,q}:null}).filter(Boolean);
+ return `<h1 style="color:#ffd166">${ico("carrinho",28)} Seu pedido</h1>
+ <section class="card">${itens.length?itens.map(({i,q})=>`<div class="item"><span>${q}× ${esc(i.nome)}</span><span class="preco">${brl(i.preco*q)}</span></div>`).join("")+
+ `<div class="item"><b>Total</b><b class="preco">${brl(totalCarrinho())}</b></div>`:'<p class="sub">Carrinho vazio. Volte ao cardápio e toque em + nos itens.</p>'}</section>
+ <section class="card"><h2>Dados do pedido</h2>
+ <label>Seu nome</label><input id="p-nome" placeholder="Nome">
+ <label>Seu WhatsApp</label><input id="p-whats" placeholder="(14) 9....">
+ <label>Entrega ou retirada</label><select id="p-tipo"><option>Entrega</option><option>Retirada</option></select>
+ <label>Endereço e bairro (se entrega)</label><input id="p-end" placeholder="Rua, número, bairro">
+ <label>Pagamento</label><select id="p-pag"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+ <label>Observações</label><textarea id="p-obs" placeholder="Sem cebola, ponto da carne..."></textarea>
+ <button class="btn verde bloco" onclick="enviarPedido()">${ico("zap")} Enviar pedido pelo WhatsApp</button>
+ <p class="sub">Nesta amostra, o envio só mostra a prévia da mensagem — nada é enviado de verdade.</p></section>`}
+function enviarPedido(){
+ const itens=Object.entries(carrinho).map(([id,q])=>{const i=S.cardapio.find(x=>x.id==id);return i?q+"× "+i.nome+" — "+brl(i.preco*q):""}).filter(Boolean);
+ if(!itens.length){toast("Monte o pedido no cardápio primeiro.");return}
+ const v=id=>document.getElementById(id).value.trim();
+ const msg="Olá, Lanchonete Recanto! Quero fazer um pedido:\n\n"+itens.join("\n")+"\nTotal: "+brl(totalCarrinho())+
+  "\n\nNome: "+(v("p-nome")||"-")+"\nWhatsApp: "+(v("p-whats")||"-")+"\n"+v("p-tipo")+(v("p-end")?": "+v("p-end"):"")+
+  "\nPagamento: "+v("p-pag")+(v("p-obs")?"\nObs: "+v("p-obs"):"");
+ S.pedidos.unshift({id:Date.now(),cliente:v("p-nome")||"Cliente",whats:v("p-whats"),endereco:v("p-end")||v("p-tipo"),tipo:v("p-tipo"),pagamento:v("p-pag"),itens:itens.join(", "),total:totalCarrinho(),status:"novo",data:hoje()});
+ alert("AMOSTRA — prévia da mensagem que iria para o WhatsApp da lanchonete:\n\n"+msg+"\n\nNa versão liberada, esse botão abre o WhatsApp já com a mensagem pronta.");
+ carrinho={};ir("gestao")}
+const STATUS=["novo","preparando","saiu","entregue","cancelado"];
+const ROTULO={novo:"Novo",preparando:"Preparando",saiu:"Saiu p/ entrega",entregue:"Entregue",cancelado:"Cancelado"};
+function avancarPedido(id){const p=S.pedidos.find(x=>x.id===id);if(!p)return;const i=STATUS.indexOf(p.status);
+ if(i<3)p.status=STATUS[i+1];salvar();render()}
+function cancelarPedido(id){const p=S.pedidos.find(x=>x.id===id);if(p)p.status="cancelado";salvar();render()}
+function avisoWhats(id){const p=S.pedidos.find(x=>x.id===id);alert("AMOSTRA — prévia do aviso ao cliente:\n\nOlá, "+p.cliente+"! Seu pedido na Lanchonete Recanto está: "+ROTULO[p.status]+". Total "+brl(p.total)+".")}
+function telaGestao(){
+ const menu=[["painel","Painel","gestao"],["pedidos","Pedidos","carrinho"],["cardapio","Cardápio","burger"],["clientes","Clientes","cliente"],["estoque","Estoque","caixa"],["financeiro","Financeiro","dinheiro"],["relatorios","Relatórios","relatorio"],["ajustes","Ajustes","ajuste"]];
+ let h=`<h1 style="color:#ffd166">${ico("gestao",28)} Gestão do Márcio</h1><div class="acoes">`+
+  menu.map(m=>`<button class="btn peq ${gestao===m[0]?"":"ghost"}" onclick="irGestao('${m[0]}')">${ico(m[2],16)} ${m[1]}</button>`).join("")+`</div>`;
+ if(gestao==="painel"){
+  const hj=S.pedidos.filter(p=>p.data===hoje()&&p.status!=="cancelado");
+  const fat=hj.reduce((a,p)=>a+p.total,0),pend=S.pedidos.filter(p=>["novo","preparando","saiu"].includes(p.status)).length;
+  h+=`<section class="card"><div class="grid">
+   <div class="stat"><b>${hj.length}</b>Pedidos hoje</div><div class="stat"><b>${brl(fat)}</b>Faturamento hoje</div>
+   <div class="stat"><b>${pend}</b>Pendências</div><div class="stat"><b>${S.clientes.length}</b>Clientes</div></div>
+   <p class="sub">Itens marcados “exemplo” são demonstração e podem ser removidos em Ajustes.</p></section>`}
+ if(gestao==="pedidos"){
+  h+=S.pedidos.map(p=>`<section class="card"><b>#${p.id} · ${esc(p.cliente)}</b> ${p.exemplo?'<span class="ex">exemplo</span>':''}
+   <span class="pill ${p.status==="entregue"?"ok":"alerta"}">${ROTULO[p.status]}</span>
+   <p class="sub">${esc(p.itens)}<br>${esc(p.tipo)} · ${esc(p.endereco)} · ${esc(p.pagamento)} · <b class="preco">${brl(p.total)}</b></p>
+   <div class="acoes">${p.status!=="entregue"&&p.status!=="cancelado"?`<button class="btn peq" onclick="avancarPedido(${p.id})">${ico("check",15)} Avançar status</button>
+   <button class="btn peq ghost" onclick="cancelarPedido(${p.id})">Cancelar</button>`:""}
+   <button class="btn peq ghost" onclick="avisoWhats(${p.id})">${ico("zap",15)} Avisar cliente</button></div></section>`).join("")||'<section class="card">Sem pedidos.</section>'}
+ if(gestao==="cardapio"){
+  h+=`<section class="card"><h2>Itens do cardápio</h2>`+S.cardapio.map(i=>`<div class="item"><div><b>${esc(i.nome)}</b> <span class="sub">${esc(i.cat)}</span> ${i.ativo?'<span class="pill ok">ativo</span>':'<span class="pill">pausado</span>'}</div>
+   <div style="text-align:right"><span class="preco">${brl(i.preco)}</span><br>
+   <button class="btn peq ghost" onclick="editarItem(${i.id})">${ico("lapis",14)} Editar</button>
+   <button class="btn peq ghost" onclick="alternarItem(${i.id})">${i.ativo?"Pausar":"Ativar"}</button>
+   <button class="btn peq ghost" onclick="excluirItem(${i.id})">${ico("lixo",14)}</button></div></div>`).join("")+`</section>
+  <section class="card"><h2>Novo item</h2>
+   <label>Nome</label><input id="n-nome"><label>Categoria</label><input id="n-cat" placeholder="Lanches especiais">
+   <label>Preço (R$)</label><input id="n-preco" type="number" step="0.01">
+   <button class="btn bloco" onclick="novoItem()">${ico("mais")} Adicionar ao cardápio</button></section>`}
+ if(gestao==="clientes"){
+  h+=`<section class="card"><label>Buscar cliente</label><input id="busca-cli" placeholder="Nome..." oninput="renderClientes(this.value)"><div id="lista-cli">${listaClientes("")}</div></section>
+  <section class="card"><h2>Novo cliente</h2><label>Nome</label><input id="c-nome"><label>WhatsApp</label><input id="c-whats"><label>Endereço</label><input id="c-end">
+  <button class="btn bloco" onclick="novoCliente()">${ico("mais")} Cadastrar cliente</button></section>`}
+ if(gestao==="estoque"){
+  h+=`<section class="card"><h2>Insumos</h2>`+S.estoque.map(e=>`<div class="item"><span><b>${esc(e.item)}</b> ${e.qtd<=e.min?'<span class="pill alerta">acabando</span>':''}</span>
+   <span class="qtd"><button onclick="mexerEstoque(${e.id},-1)">−</button>${e.qtd} ${e.un}<button onclick="mexerEstoque(${e.id},1)">+</button></span></div>`).join("")+`</section>
+  <section class="card"><h2>Novo insumo</h2><label>Item</label><input id="e-item"><label>Quantidade</label><input id="e-qtd" type="number">
+  <button class="btn bloco" onclick="novoEstoque()">${ico("mais")} Adicionar</button></section>`}
+ if(gestao==="financeiro"){
+  const mes=hoje().slice(0,7),f=S.financeiro.filter(x=>x.data.startsWith(mes));
+  const ent=f.filter(x=>x.tipo==="entrada").reduce((a,x)=>a+x.valor,0),sai=f.filter(x=>x.tipo==="saida").reduce((a,x)=>a+x.valor,0);
+  h+=`<section class="card"><div class="grid"><div class="stat"><b>${brl(ent)}</b>Entradas do mês</div>
+   <div class="stat"><b>${brl(sai)}</b>Saídas do mês</div><div class="stat"><b>${brl(ent-sai)}</b>Saldo</div></div></section>
+  <section class="card">`+S.financeiro.map(x=>`<div class="item"><span>${x.tipo==="entrada"?"⬆":"⬇"} ${esc(x.cat)} ${x.exemplo?'<span class="ex">exemplo</span>':''}<br><span class="sub">${x.data}</span></span>
+   <span class="preco">${x.tipo==="saida"?"−":""}${brl(x.valor)}</span></div>`).join("")+`</section>
+  <section class="card"><h2>Lançar</h2><label>Tipo</label><select id="f-tipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select>
+   <label>Categoria</label><input id="f-cat"><label>Valor (R$)</label><input id="f-valor" type="number" step="0.01">
+   <button class="btn bloco" onclick="novoFin()">${ico("mais")} Lançar</button></section>`}
+ if(gestao==="relatorios"){
+  const entregues=S.pedidos.filter(p=>p.status==="entregue"),fat=S.pedidos.filter(p=>p.status!=="cancelado").reduce((a,p)=>a+p.total,0);
+  h+=`<section class="card"><h2>${ico("relatorio")} Resumo</h2>
+   <p>Pedidos registrados: <b>${S.pedidos.length}</b><br>Entregues: <b>${entregues.length}</b><br>
+   Faturamento em pedidos: <b class="preco">${brl(fat)}</b><br>Ticket médio: <b class="preco">${brl(S.pedidos.length?fat/S.pedidos.length:0)}</b><br>
+   Itens ativos no cardápio: <b>${S.cardapio.filter(i=>i.ativo).length}</b><br>Clientes cadastrados: <b>${S.clientes.length}</b></p>
+   <button class="btn ghost bloco" onclick="alert('AMOSTRA — prévia do resumo que iria para o WhatsApp do Márcio.')">Enviar resumo no WhatsApp</button></section>`}
+ if(gestao==="ajustes"){const c=S.config;
+  h+=`<section class="card"><h2>Dados da lanchonete</h2>
+   <label>WhatsApp (com DDD)</label><input id="a-whats" value="${esc(c.whats)}">
+   <label>Endereço</label><input id="a-end" value="${esc(c.endereco)}">
+   <label>Horários</label><input id="a-hor" value="${esc(c.horario)}">
+   <label>Instagram</label><input id="a-insta" value="${esc(c.insta)}">
+   <label>Chave Pix (preencher na versão liberada)</label><input id="a-pix" value="${esc(c.pix)}" placeholder="Ainda não cadastrada">
+   <button class="btn bloco" onclick="salvarAjustes()">${ico("check")} Salvar dados</button></section>
+  <section class="card"><h2>Backup e exemplos</h2>
+   <div class="acoes"><button class="btn ghost" onclick="exportar()">Exportar backup</button>
+   <button class="btn ghost" onclick="document.getElementById('imp').click()">Importar backup</button>
+   <input type="file" id="imp" accept=".json" style="display:none" onchange="importar(this)"></div>
+   <div class="acoes"><button class="btn ghost" onclick="removerExemplos()">${ico("lixo",15)} Remover exemplos</button></div>
+   <p class="sub">Nesta amostra nada fica salvo ao fechar. Na versão liberada, os dados ficam no aparelho e o backup guarda tudo.</p></section>`}
+ return h}
+function listaClientes(q){return S.clientes.filter(c=>c.nome.toLowerCase().includes(q.toLowerCase())).map(c=>
+ `<div class="item"><div><b>${esc(c.nome)}</b> ${c.exemplo?'<span class="ex">exemplo</span>':''}<br><span class="sub">${esc(c.endereco)} · ${c.pedidos} pedido(s) · ${brl(c.total)}</span></div>
+ ${c.whats?`<span class="pill ok">WhatsApp</span>`:""}</div>`).join("")||'<p class="sub">Nenhum cliente.</p>'}
+function renderClientes(q){document.getElementById("lista-cli").innerHTML=listaClientes(q)}
+function novoCliente(){const n=document.getElementById("c-nome").value.trim();if(!n){toast("Escreva o nome.");return}
+ S.clientes.push({id:Date.now(),nome:n,whats:document.getElementById("c-whats").value,end:document.getElementById("c-end").value,endereco:document.getElementById("c-end").value,pedidos:0,total:0});salvar();render()}
+function novoItem(){const n=document.getElementById("n-nome").value.trim();if(!n){toast("Escreva o nome do item.");return}
+ S.cardapio.push({id:Date.now(),nome:n,cat:document.getElementById("n-cat").value||"Outros",desc:"",preco:parseFloat(document.getElementById("n-preco").value)||0,precoExemplo:false,ativo:true});salvar();render()}
+function editarItem(id){const i=S.cardapio.find(x=>x.id===id);const p=prompt("Novo preço de "+i.nome+" (R$):",i.preco);
+ if(p!==null){i.preco=parseFloat(p.replace(",","."))||i.preco;i.precoExemplo=false;salvar();render()}}
+function alternarItem(id){const i=S.cardapio.find(x=>x.id===id);i.ativo=!i.ativo;salvar();render()}
+function excluirItem(id){S.cardapio=S.cardapio.filter(x=>x.id!==id);salvar();render()}
+function mexerEstoque(id,d){const e=S.estoque.find(x=>x.id===id);e.qtd=Math.max(0,e.qtd+d);salvar();render()}
+function novoEstoque(){const n=document.getElementById("e-item").value.trim();if(!n)return;
+ S.estoque.push({id:Date.now(),item:n,qtd:parseInt(document.getElementById("e-qtd").value)||0,min:5,un:"un"});salvar();render()}
+function novoFin(){const v=parseFloat(document.getElementById("f-valor").value);if(!v){toast("Informe o valor.");return}
+ S.financeiro.unshift({id:Date.now(),tipo:document.getElementById("f-tipo").value,cat:document.getElementById("f-cat").value||"Lançamento",valor:v,data:hoje()});salvar();render()}
+function salvarAjustes(){S.config.whats=document.getElementById("a-whats").value;S.config.endereco=document.getElementById("a-end").value;
+ S.config.horario=document.getElementById("a-hor").value;S.config.insta=document.getElementById("a-insta").value;S.config.pix=document.getElementById("a-pix").value;salvar();toast("Dados atualizados na amostra.")}
+function removerExemplos(){S.pedidos=S.pedidos.filter(x=>!x.exemplo);S.clientes=S.clientes.filter(x=>!x.exemplo);
+ S.estoque=S.estoque.filter(x=>!x.exemplo);S.financeiro=S.financeiro.filter(x=>!x.exemplo);salvar();render();toast("Exemplos removidos.")}
+function exportar(){const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});const a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download="recanto-lanches-backup.json";a.click()}
+function importar(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{S=JSON.parse(t);render();toast("Backup importado na amostra.")}catch(e){toast("Arquivo inválido.")}})}
+function render(){nav();document.getElementById("app").innerHTML=
+ tela==="inicio"?telaInicio():tela==="cardapio"?telaCardapio():tela==="pedido"?telaPedido():telaGestao()}
+render();
+</script></body></html>
