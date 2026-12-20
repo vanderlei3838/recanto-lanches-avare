@@ -108,7 +108,10 @@ function estadoPadrao(){return{
   {id:7,cat:"Porções",nome:"Batata Frita",desc:"Porção — tamanho a confirmar.",preco:25,precoExemplo:true,ativo:true},
   {id:8,cat:"Porções",nome:"Peito Acebolado",desc:"Porção — descrição a confirmar.",preco:35,precoExemplo:true,ativo:true},
   {id:9,cat:"Bebidas",nome:"Refrigerante Lata",desc:"Sabores a confirmar.",preco:6,precoExemplo:true,ativo:true},
-  {id:10,cat:"Açaí e sucos",nome:"Açaí / Suco",desc:"A casa aparece em listagem de açaí e sucos — sabores a confirmar.",preco:18,precoExemplo:true,ativo:true}],
+  {id:10,cat:"Açaí e sucos",nome:"Açaí / Suco",desc:"A casa aparece em listagem de açaí e sucos — sabores a confirmar.",preco:18,precoExemplo:true,ativo:true},
+  {id:11,cat:"Dogs",nome:"Dog Simples",desc:"Cachorro-quente da casa — montagem a confirmar com o Márcio.",preco:14,precoExemplo:true,ativo:true},
+  {id:12,cat:"Dogs",nome:"Dog Completo",desc:"Cachorro-quente completo — ingredientes a confirmar.",preco:18,precoExemplo:true,ativo:true},
+  {id:13,cat:"Dogs",nome:"Dog Especial",desc:"Especial da casa — montagem a confirmar.",preco:22,precoExemplo:true,ativo:true}],
  pedidos:[
   {id:101,exemplo:true,cliente:"Cliente exemplo",whats:"",endereco:"Endereço exemplo — Jardim Tropical",tipo:"Entrega",pagamento:"Pix",itens:"1× X-Burguer",total:25,status:"novo",data:hoje()},
   {id:102,exemplo:true,cliente:"Cliente exemplo 2",whats:"",endereco:"Retirada no balcão",tipo:"Retirada",pagamento:"Cartão",itens:"1× Pizza Brotinho",total:28,status:"preparando",data:hoje()}],
@@ -140,8 +143,8 @@ function botaoInstalar(){return '<button class="btn ouro bloco" onclick="instala
 function telaInicio(){const c=S.config;return `
  <section class="hero"><div>${ico("chef",34)}</div><div>${ico("burger",118)}</div><div class="orn">◆ ◆ ◆</div>
  <div class="desde">DESDE ${c.desde}</div><h1>LANCHONETE <span>RECANTO</span></h1>
- <p>Lanches, pizzas, porções, açaí e sucos — com delivery em Avaré.</p>
- <div class="selos"><span class="selo">${ico("estrela",15)} Tradição desde ${c.desde}</span><span class="selo">${ico("moto",15)} Delivery</span><span class="selo">${ico("pizza",15)} Pizzas</span><span class="selo">${ico("fritas",15)} Porções</span><span class="selo">${ico("bebida",15)} Açaí e sucos</span></div>
+ <p>Lanches, dogs, pizzas, porções, açaí e sucos — com delivery em Avaré.</p>
+ <div class="selos"><span class="selo">${ico("estrela",15)} Tradição desde ${c.desde}</span><span class="selo">${ico("moto",15)} Delivery</span><span class="selo">${ico("pizza",15)} Pizzas</span><span class="selo">${ico("burger",15)} Dogs</span><span class="selo">${ico("fritas",15)} Porções</span><span class="selo">${ico("bebida",15)} Açaí e sucos</span></div>
  ${botaoInstalar()}
  <div class="acoes" style="justify-content:center"><button class="btn" onclick="ir('cardapio')">${ico("burger")} Ver cardápio e pedir</button></div></section>
  <section class="card"><h2>${ico("relogio")} Horário</h2><p>${esc(c.horario)}</p>
